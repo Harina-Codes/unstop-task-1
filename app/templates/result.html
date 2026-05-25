@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Result — AI App Compiler{% endblock %}
+
+{% block content %}
+  <section class="container result">
+    <div class="result-header">
+      <h1>Generated App Config</h1>
+      <a href="/" class="link">← New prompt</a>
+    </div>
+
+    <p class="prompt-line"><strong>Prompt:</strong> {{ prompt }}</p>
+
+    <div class="panels">
+      <div class="panel small">
+        <h3>Validation</h3>
+        <pre id="validation">{{ response.validation | tojson(indent=2) }}</pre>
+      </div>
+      <div class="panel small">
+        <h3>Runtime</h3>
+        <pre id="runtime">{{ response.runtime | tojson(indent=2) }}</pre>
+      </div>
+    </div>
+
+    <div class="json-actions">
+      <button id="copyJson" class="btn">Copy JSON</button>
+      <button id="downloadJson" class="btn">Download JSON</button>
+    </div>
+
+    <h2>App Configuration</h2>
+    <div class="panel">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="full">Full Config</button>
+        <button class="tab-btn" data-tab="db">Database</button>
+        <button class="tab-btn" data-tab="api">API</button>
+        <button class="tab-btn" data-tab="ui">UI</button>
+        <button class="tab-btn" data-tab="auth">Auth</button>
+      </div>
+      <pre id="prettyJson" class="tab-content">{{ response.config | tojson(indent=2) }}</pre>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script>window.__RESULT__ = {{ response | tojson() | safe }};</script>
+{% endblock %}

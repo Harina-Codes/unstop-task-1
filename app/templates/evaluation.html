@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Evaluation — AI App Compiler{% endblock %}
+
+{% block content %}
+  <section class="container eval-container">
+    <div class="eval-header">
+      <h1>Evaluation Metrics</h1>
+      <button id="runEval" class="primary">Run Evaluation</button>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Success Rate</div>
+        <div class="metric-value" id="successRate">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Total Prompts</div>
+        <div class="metric-value" id="totalPrompts">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Avg Latency</div>
+        <div class="metric-value" id="avgLatency">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Retries</div>
+        <div class="metric-value" id="retryCount">—</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Results</h2>
+      <div id="evalResults" class="eval-table">
+        <p style="color: var(--muted);">Run evaluation to see results...</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('runEval').addEventListener('click', async () => {
+      try {
+        const res = await fetch('/api/eval', { method: 'GET' });
+        const data = await res.json();
+        document.getElementById('successRate').textContent = data.success_rate + '%';
+        document.getElementById('totalPrompts').textContent = data.total;
+        document.getElementById('avgLatency').textContent = data.average_latency_ms + 'ms';
+        document.getElementById('retryCount').textContent = data.retry_count;
+        
+        const html = data.results.map(r => `
+          <div class="result-row">
+            <span>${r.prompt.substring(0, 60)}...</span>
+            <span>${r.valid ? '✓' : '✗'}</span>
+            <span>${r.latency_ms}ms</span>
+          </div>
+        `).join('');
+        document.getElementById('evalResults').innerHTML = html || '<p>No results</p>';
+      } catch (e) {
+        console.error(e);
+      }
+    });
+  </script>
+{% endblock %}

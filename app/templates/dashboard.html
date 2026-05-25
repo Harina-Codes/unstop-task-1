@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard — AI App Compiler{% endblock %}
+
+{% block content %}
+  <section class="container dashboard-grid">
+    <div class="left panel">
+      <h2>Generation</h2>
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-num">24.8s</div><div class="stat-label">Time</div></div>
+        <div class="stat"><div class="stat-num">7/7</div><div class="stat-label">Stages</div></div>
+        <div class="stat"><div class="stat-num">92</div><div class="stat-label">Score</div></div>
+      </div>
+      <h3 class="mt">Pipeline Progress</h3>
+      <ol class="pipeline-list">
+        <li>Intent Extraction ✓</li>
+        <li>System Design ✓</li>
+        <li>Schema Generation ✓</li>
+        <li>Validation ✓</li>
+        <li>Repair Engine ✓</li>
+        <li>Consistency Check ✓</li>
+        <li>Runtime Simulation ✓</li>
+      </ol>
+    </div>
+
+    <div class="right panel">
+      <h2>Preview Configuration</h2>
+      <pre class="config-preview">{
+  "app": { "name": "AI Generated App", "modules": [] }
+}</pre>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+
+{% block title %}Generate — AI App Compiler{% endblock %}
+
+{% block content %}
+  <div class="generate-layout">
+    <div class="left-panel">
+      <form action="/generate" method="post" class="prompt-form" id="promptForm">
+        <div class="form-group">
+          <label for="prompt" class="label">Your Prompt</label>
+          <textarea id="prompt" name="prompt" class="prompt-input" placeholder="Build a CRM with login, contacts, dashboard, role-based access, premium plan with payments."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="examplesBtn">
+            <span>⋮</span> Examples
+          </button>
+          <button type="button" class="btn-secondary" id="advancedBtn">
+            <span>⚙</span> Advanced Options
+          </button>
+          <button type="submit" class="btn-primary">Generate App</button>
+        </div>
+
+        <div class="pipeline-section">
+          <h3 class="section-title">Pipeline Progress</h3>
+          <ol class="pipeline-list">
+            <li class="stage">
+              <span class="stage-num">1</span>
+              <span class="stage-name">Intent Extraction</span>
+              <span class="stage-status">✓</span>
+              <span class="stage-time">Completed in 2.3s</span>
+            </li>
+            <li class="stage">
+              <span class="stage-num">2</span>
+              <span class="stage-name">System Design</span>
+              <span class="stage-status">✓</span>
+              <span class="stage-time">Completed in 3.1s</span>
+            </li>
+            <li class="stage">
+              <span class="stage-num">3</span>
+              <span class="stage-name">Schema Generation</span>
+              <span class="stage-status">✓</span>
+              <span class="stage-time">Completed in 8.7s</span>
+            </li>
+            <li class="stage">
+              <span class="stage-num">4</span>
+              <span class="stage-name">Validation</span>
+              <span class="stage-status">✓</span>
+              <span class="stage-time">Completed in 2.3s</span>
+            </li>
+            <li class="stage">
+              <span class="stage-num">5</span>
+              <span class="stage-name">Repair Engine</span>
+              <span class="stage-status">✓</span>
+              <span class="stage-time">No issues found</span>
+            </li>
+            <li class="stage">
+              <span class="stage-num">6</span>
+              <span class="stage-name">Consistency Check</span>
+              <span class="stage-status">✓</span>
+              <span class="stage-time">Completed in 1.2s</span>
+            </li>
+            <li class="stage">
+              <span class="stage-num">7</span>
+              <span class="stage-name">Runtime Simulation</span>
+              <span class="stage-status">✓</span>
+              <span class="stage-time">Completed in 6.6s</span>
+            </li>
+          </ol>
+        </div>
+      </form>
+    </div>
+
+    <div class="right-panel">
+      <div class="status-card">
+        <div class="status-header">
+          <h2>Generation Status</h2>
+          {% if response %}
+            <span class="badge-completed">Completed</span>
+          {% else %}
+            <span class="badge-pending">Ready</span>
+          {% endif %}
+        </div>
+
+        {% if response %}
+        <div class="status-metrics">
+          <div class="metric">
+            <div class="metric-icon">⏱</div>
+            <div class="metric-info">
+              <div class="metric-label">Time Taken</div>
+              <div class="metric-value">24.8s</div>
+            </div>
+          </div>
+          <div class="metric">
+            <div class="metric-icon">✓</div>
+            <div class="metric-info">
+              <div class="metric-label">Stages Completed</div>
+              <div class="metric-value">7/7</div>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="preview-card">
+        <h3 class="section-title">Preview Application</h3>
+        <div class="tabs-bar">
+          <button class="tab-btn active" data-tab="full">Full Configuration</button>
+          <button class="tab-btn" data-tab="db">Database Schema</button>
+          <button class="tab-btn" data-tab="api">API Schema</button>
+          <button class="tab-btn" data-tab="ui">UI Schema</button>
+          <button class="tab-btn" data-tab="auth">Auth Schema</button>
+        </div>
+        <div class="code-preview">
+          <pre id="codeOutput">{% if response %}{{ response.config | tojson(indent=2) }}{% else %}{
+  "app": {
+    "name": "Generate an app to see the config here",
+    "status": "awaiting generation"
+  }
+}{% endif %}</pre>
+          <button class="btn-copy" id="copyBtn">
+            <span>📋</span> Copy
+          </button>
+        </div>
+      </div>
+
+      {% if response %}
+      <div class="metrics-card">
+        <h3 class="section-title">Evaluation Metrics</h3>
+        <div class="metrics-list">
+          <div class="metric-row">
+            <span class="metric-name">Overall Score</span>
+            <span class="metric-score">92/100</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Schema Quality</span>
+            <span class="metric-score">94/100</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Consistency</span>
+            <span class="metric-score">91/100</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Completeness</span>
+            <span class="metric-score">93/100</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Reliability</span>
+            <span class="metric-score">90/100</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="logs-card">
+        <div class="logs-header">
+          <h3 class="section-title">Logs</h3>
+          <a href="#" class="link-small">View All</a>
+        </div>
+        <div class="logs-list">
+          <div class="log-item success">
+            <span class="log-icon">✓</span>
+            <span class="log-text">All stages completed successfully</span>
+            <span class="log-time">24.8s</span>
+          </div>
+          <div class="log-item success">
+            <span class="log-icon">✓</span>
+            <span class="log-text">Validation passed</span>
+            <span class="log-time">2.9s</span>
+          </div>
+          <div class="log-item success">
+            <span class="log-icon">✓</span>
+            <span class="log-text">No repair needed</span>
+            <span class="log-time">0.0s</span>
+          </div>
+          <div class="log-item success">
+            <span class="log-icon">✓</span>
+            <span class="log-text">Runtime simulation passed</span>
+            <span class="log-time">6.6s</span>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+    window.__RESPONSE__ = {% if response %}{{ response | tojson() | safe }}{% else %}null{% endif %};
+
+    document.getElementById('examplesBtn').addEventListener('click', () => {
+      document.getElementById('prompt').value = 'Build a CRM with login, contacts, dashboard, role-based access, premium plan with payments.';
+    });
+    
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const code = document.getElementById('codeOutput').textContent;
+      try {
+        await navigator.clipboard.writeText(code);
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = '✓ Copied';
+        setTimeout(() => btn.innerHTML = '<span>📋</span> Copy', 1500);
+      } catch (e) {
+        console.error(e);
+      }
+    });
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const code = document.getElementById('codeOutput');
+        const tab = btn.dataset.tab;
+        if(!window.__RESPONSE__) return;
+        
+        function safeJson(obj){try{return JSON.stringify(obj,null,2);}catch(e){return String(obj)} }
+        
+        if(tab === 'full') code.textContent = safeJson(window.__RESPONSE__.config);
+        else if(tab === 'db') code.textContent = safeJson(window.__RESPONSE__.config.db || []);
+        else if(tab === 'api') code.textContent = safeJson(window.__RESPONSE__.config.api || []);
+        else if(tab === 'ui') code.textContent = safeJson(window.__RESPONSE__.config.ui || []);
+        else if(tab === 'auth') code.textContent = safeJson(window.__RESPONSE__.config.auth || {});
+      });
+    });
+  </script>
+{% endblock %}

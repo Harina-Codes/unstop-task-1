@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}AI App Compiler{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script>window.__APP__ = {};</script>
+  {% block head %}{% endblock %}
+</head>
+<body class="dark">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🤖</div>
+        <div class="brand-text">AI App Compiler</div>
+      </div>
+      <nav class="nav">
+        <a href="/dashboard" class="nav-item">Dashboard</a>
+        <a href="/" class="nav-item">Generate</a>
+        <a href="/templates" class="nav-item">Templates</a>
+        <a href="/my-apps" class="nav-item">My Apps</a>
+        <a href="/evaluation" class="nav-item">Evaluation</a>
+        <a href="/settings" class="nav-item">Settings</a>
+      </nav>
+      <div class="sidebar-footer">v0.1 • Local</div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">{% block top_left %}{% endblock %}</div>
+        <div class="topbar-right">{% block top_right %}{% endblock %}</div>
+      </header>
+
+      <main class="content">{% block content %}{% endblock %}</main>
+
+      <footer class="app-footer">Built with a deterministic multi-stage pipeline</footer>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

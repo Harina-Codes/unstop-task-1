@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Generate — AI App Compiler{% endblock %}
+
+{% block content %}
+  <section class="container">
+    <div class="generate-grid">
+      <div class="left">
+        <form action="/generate" method="post" class="prompt-form">
+          <label for="prompt" class="label">Your Prompt</label>
+          <textarea id="prompt" name="prompt" class="prompt-input" placeholder="Build a CRM with login, contacts, dashboard, role-based access, and premium plan with payments."></textarea>
+          <div class="examples">
+            <button type="button" class="example-btn" data-example="Build a CRM with login, contacts, dashboard, role-based access, and premium plan with payments.">CRM</button>
+            <button type="button" class="example-btn" data-example="Create a booking app with calendar, user accounts, admin approval, and payments.">Booking</button>
+          </div>
+          <div class="actions"><button type="submit" class="primary">Generate</button></div>
+        </form>
+      </div>
+      <aside class="right panel small">
+        <h3>Pipeline</h3>
+        <ul class="pipeline">
+          <li>1. Intent Extraction</li>
+          <li>2. System Design</li>
+          <li>3. Schema Generation</li>
+          <li>4. Validation</li>
+          <li>5. Repair</li>
+          <li>6. Consistency Check</li>
+          <li>7. Runtime Simulation</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+{% endblock %}
