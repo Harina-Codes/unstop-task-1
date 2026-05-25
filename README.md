@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # App Generation Pipeline
 
 This project implements a deterministic multi-stage app generation pipeline with strict schema enforcement, validation/repair, runtime simulation, and evaluation metrics.
@@ -42,3 +43,6 @@ python -m app.eval
 - Deterministic behavior using rule-based generation and stable ordering.
 - Execution awareness by simulating runtime readiness.
 - Evaluation framework with prompt dataset and edge cases.
+=======
+# unstop-task-1
+>>>>>>> 99218e5053137a2ab65180ca661b16b75c02efa0
